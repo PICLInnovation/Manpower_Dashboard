@@ -244,6 +244,102 @@ body{padding:var(--s4) var(--s4)}
 .page{max-width:2400px;padding:0 var(--s6) var(--s6)}
 @media (min-width:1700px){.page{padding:0 var(--s7) var(--s6)}}
 @media (max-width:600px){body{padding:0}.page{padding:0 var(--s4) var(--s5)}}
+
+.trendwrap{margin-top:var(--s5);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:var(--s5)}
+.trendwrap>h3{font-size:14px;font-weight:700;margin-bottom:var(--s1)}
+.trendwrap>.note{font-size:12.5px;color:var(--mute);margin-bottom:var(--s4)}
+
+.hm-wrap{overflow:auto;max-height:560px;border-top:1px solid var(--rule);padding-top:var(--s3)}
+.hm{display:grid;grid-template-columns:150px repeat(var(--n),minmax(34px,1fr)) 64px;gap:3px;min-width:calc(150px + var(--n)*37px + 70px)}
+.hm-h{position:sticky;top:0;background:var(--paper)}
+.hm-d{position:sticky;top:0;z-index:2;background:var(--paper);border:0;border-bottom:1px solid var(--rule);font-size:11px;color:var(--mute);padding:4px 0 6px;cursor:pointer;font-weight:600}
+.hm-d.sun{color:var(--short)} .hm-d.sel{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.hm-d:hover{color:var(--ink)}
+.hm-s{position:sticky;left:0;z-index:1;background:var(--paper);font-size:12px;display:flex;align-items:center;padding-right:var(--s2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-s.sel{font-weight:700}
+.hm-c{border:0;border-radius:3px;height:28px;font-size:11px;font-weight:600;cursor:pointer;color:var(--onfg);padding:0;font-family:inherit}
+.hm-c:hover{outline:2px solid var(--ink);outline-offset:1px}
+.hm-c.sel{outline:2px solid var(--ink);outline-offset:1px}
+.hm-c.a,.hm-key i.a{background:var(--present)}
+.hm-c.b,.hm-key i.b{background:var(--warn)}
+.hm-c.c,.hm-key i.c{background:color-mix(in srgb,var(--short) 60%,#fff)}
+.hm-c.d,.hm-key i.d{background:var(--short)}
+.hm-c.n,.hm-key i.n{background:var(--rule-soft)}
+.hm-a{display:flex;align-items:center;justify-content:flex-end;font-size:12px;font-weight:700;padding-right:var(--s1)}
+.hm-a.at{color:var(--present)}.hm-a.bt{color:var(--warn)}.hm-a.ct,.hm-a.dt{color:var(--short)}
+.hm-key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s4);font-size:12px;color:var(--mute)}
+.hm-key span{display:flex;align-items:center;gap:var(--s2)}
+.hm-key i{width:14px;height:14px;border-radius:3px;display:inline-block}
+@media (max-width:600px){.trendwrap{padding:var(--s4)}.hm{grid-template-columns:110px repeat(var(--n),minmax(34px,1fr)) 56px}}
+
+/* facts strip */
+.facts{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4);padding:var(--s3) var(--s4);border:1px solid var(--rule);border-radius:6px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--warn) 14%,var(--panel)),color-mix(in srgb,var(--warn) 5%,var(--panel)));
+  box-shadow:inset 4px 0 0 var(--warn)}
+.facts .fi{font-size:18px}
+.facts p{flex:1;font-size:14px;transition:opacity .25s;min-width:0}
+.facts p.out{opacity:0}
+.facts .fc{font-size:12px;color:var(--mute)}
+.facts .fb{border:1px solid var(--rule);background:var(--panel);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
+.facts .fb:hover{background:var(--paper)}
+@media (prefers-reduced-motion:reduce){.facts p{transition:none}}
+
+/* one page on desktop: panels scroll inside, page does not */
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.3fr);gap:var(--s4);margin-top:var(--s4)}
+.main>section,.main>.stack>section,.main>.tablewrap{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:var(--s4);margin:0}
+.main>.stack{display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.main>.tablewrap{display:flex;flex-direction:column;min-width:0}
+@media (min-width:1100px) and (min-height:640px){
+  html,body{height:100%;overflow:hidden}
+  body{padding:var(--s3)}
+  .page{height:calc(100vh - 2*var(--s3));display:flex;flex-direction:column;padding:0 var(--s5) var(--s4);overflow:hidden}
+  .top{padding:var(--s3) 0}
+  .lede{padding:var(--s4) 0 var(--s3)}
+  .lede h2{font-size:clamp(22px,2.4vw,30px)}
+  .lede .sub{margin-top:var(--s1)}
+  .gauge{margin-top:var(--s3);height:14px}
+  .gauge-key{margin-top:var(--s1)}
+  .filters{padding:var(--s3) 0;gap:var(--s2) var(--s5)}
+  .fld{gap:var(--s1)}
+  .fld select,.seg button{min-height:30px}
+  .asof{align-self:center}
+  .figs{padding-top:var(--s3);gap:var(--s3)}
+  .fig{padding:var(--s2) var(--s4)}
+  .fig .v{font-size:24px;margin:0}
+  .fig .s{min-height:0}
+  .facts{margin-top:var(--s3);padding:var(--s2) var(--s4)}
+  .main{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);margin-top:var(--s3)}
+  .main>section,.main>.tablewrap{display:flex;flex-direction:column;min-height:0}
+  .main>.stack>section{display:flex;flex-direction:column;min-height:0}
+  .main>.stack>section:first-child{flex:0 0 auto}
+  .main>.stack>section:last-child{flex:1}
+  .main .scroll{flex:1;min-height:0;max-height:none}
+  .main .tw{flex:1;min-height:0;max-height:none}
+  .pie{width:140px;height:140px}
+  .pie-row{margin-top:0}
+  .main section>.note{margin-bottom:var(--s2)}
+  .lg{margin-bottom:var(--s2)}
+  .tablewrap{margin-top:0}
+  .thead-row{padding-bottom:var(--s2)}
+  .cv.mon{height:430px}
+  thead th.c-ea,tbody td:nth-child(6),thead th.c-st,tbody td:nth-child(8){display:none}
+  footer{display:none}
+  .main{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.4fr)}
+  .main tbody td{padding:var(--s2) var(--s2)}.main thead th button{padding:var(--s2)}
+  .main .attbar{width:44px}
+}
+@media (min-width:1100px) and (max-width:1640px){.main thead th:nth-child(5),.main tbody td:nth-child(5){display:none}.main .attbar{display:none}}
+@media (min-width:1100px) and (min-height:640px) and (max-height:860px){
+  .lede{padding:var(--s2) 0}
+  .lede .sub,.gauge-key{display:none}
+  .gauge{margin-top:var(--s2);height:12px}
+  .filters{padding:var(--s2) 0}
+  .fig .s{display:none}
+  .fig{padding:var(--s2) var(--s4)}
+  .facts{padding:6px var(--s4)}
+  .lede h2{font-size:22px}
+  .pie{width:110px;height:110px}
+}
 @media print{.filters{display:none}}
 </style>
 <script>
@@ -259,7 +355,7 @@ document.documentElement.setAttribute('data-theme',t);})();
 
 <header class="top">
   <h1>PICL India<span>Manpower monitoring</span></h1>
-  <div class="meta"><span>Showing <b id="hdr-date">—</b></span><span>Updated 03 Dec 2026, 02:13 PM</span>
+  <div class="meta"><span>Showing <b id="hdr-date">—</b></span><span>Updated 03 Dec 2026, 04:36 PM</span>
     <span class="theme" id="fs-wrap" role="group" aria-label="Full screen"><button id="btn-fs" onclick="toggleFS()" aria-label="Enter full screen" title="Full screen (Esc to exit)" aria-pressed="false">⛶</button></span>
     <span class="theme" role="group" aria-label="Colour theme"><button id="th-light" onclick="setTheme('light')" aria-label="Light theme" title="Light theme" aria-pressed="true">☀️</button><button id="th-dark" onclick="setTheme('dark')" aria-label="Dark theme" title="Dark theme" aria-pressed="false">🌙</button></span></div>
 </header>
@@ -305,7 +401,15 @@ document.documentElement.setAttribute('data-theme',t);})();
   <div class="fig"><div class="l" id="kl-ea">Early</div><div class="v" id="kv-ea">—</div><div class="s" id="ks-ea"></div></div>
 </div>
 
-<div class="cols">
+<div class="facts" id="facts" role="region" aria-label="Insights from today's numbers">
+  <span class="fi" aria-hidden="true">💡</span>
+  <p id="fact-text" aria-live="off">Reading today's numbers…</p>
+  <span class="fc" id="fact-count"></span>
+  <button class="fb" onclick="nextFact(-1)" aria-label="Previous insight">‹</button>
+  <button class="fb" onclick="nextFact(1)" aria-label="Next insight">›</button>
+</div>
+
+<div class="main">
   <section class="cv-sec">
     <h3 id="ch-sec-title">Approved and present by section</h3>
     <p class="note" id="ch-sec-note">Scroll the chart to see every section.</p>
@@ -323,12 +427,10 @@ document.documentElement.setAttribute('data-theme',t);})();
     <section>
       <h3 id="mon-title">Average attendance by section</h3>
       <p class="note">Lowest first. Green 90% and above, amber 75–89%, red below 75%.</p>
-      <div class="cv mon"><canvas id="ch-mon" role="img" aria-label="Average monthly attendance by section; the same numbers are in the table below"></canvas></div>
+      <div class="scroll"><div class="cv mon"><canvas id="ch-mon" role="img" aria-label="Average monthly attendance by section; the same numbers are in the table below"></canvas></div></div>
     </section>
   </div>
-</div>
-
-<div class="tablewrap">
+  <div class="tablewrap">
   <div class="thead-row"><h3>Sections</h3><span class="note" id="tbl-lbl"></span></div>
   <div class="tw">
     <table>
@@ -338,16 +440,17 @@ document.documentElement.setAttribute('data-theme',t);})();
         <th scope="col"><button onclick="srt(2)">Present</button></th>
         <th scope="col"><button onclick="srt(3)">Short / surplus</button></th>
         <th scope="col"><button onclick="srt(4)" id="th-ot">On time</button></th>
-        <th scope="col"><button onclick="srt(5)" id="th-ea">Early</button></th>
+        <th scope="col" class="c-ea"><button onclick="srt(5)" id="th-ea">Early</button></th>
         <th scope="col"><button onclick="srt(6)">Attendance</button></th>
-        <th scope="col"><button onclick="srt(7)">Status</button></th>
+        <th scope="col" class="c-st"><button onclick="srt(7)">Status</button></th>
       </tr></thead>
       <tbody id="tbl-body"></tbody>
     </table>
   </div>
 </div>
+</div>
 
-<footer><span>PICL India Pvt. Ltd. Manpower monitoring</span><span>Updated 03 Dec 2026, 02:13 PM</span></footer>
+<footer><span>PICL India Pvt. Ltd. Manpower monitoring</span><span>Updated 03 Dec 2026, 04:36 PM</span></footer>
 </div>
 
 <script>
@@ -597,7 +700,58 @@ function getMonthlyKey() {
 function render() {
   if (MODE === 'monthly') renderMonthlyMode();
   else renderDailyMode();
+  renderFacts();
 }
+function approvedOn(s, d) {
+  const k=DATE_SNAP[d];
+  const a=(k&&SNAPSHOTS[k]&&SNAPSHOTS[k][s])?SNAPSHOTS[k][s]:APPROVED[s];
+  if(!a) return 0;
+  if (VIEW==='staff')  return SHIFT==='all'?a.staff_total:SHIFT==='day'?a.staff_day:a.staff_night;
+  if (VIEW==='worker') return SHIFT==='all'?a.workers_total:SHIFT==='day'?a.workers_day:a.workers_night;
+  return SHIFT==='all'?a.total_approved:SHIFT==='day'?a.total_day:a.total_night;
+}
+let FACTS=[], FACT_I=0, FACT_T=null;
+function showFact(dir){
+  const p=document.getElementById('fact-text'); if(!p||!FACTS.length) return;
+  FACT_I=(FACT_I+dir+FACTS.length)%FACTS.length;
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const apply=()=>{p.textContent=FACTS[FACT_I]; set('fact-count',(FACT_I+1)+' of '+FACTS.length); p.classList.remove('out');};
+  if(reduce){apply();} else {p.classList.add('out'); setTimeout(apply,220);}
+}
+function nextFact(d){ showFact(d); startFacts(); }
+function startFacts(){ clearInterval(FACT_T); const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) FACT_T=setInterval(()=>showFact(1),8000); }
+function renderFacts() {
+  const sel=document.getElementById('flt-date').value;
+  const month=document.getElementById('flt-month').value;
+  const n=v=>Math.round(v).toLocaleString();
+  const f=[];
+  const recs=ATT.filter(r=>r.date===sel);
+  const secs=SECTIONS.filter(s=>APPROVED[s]&&APPROVED[s].total_approved>0);
+  const rows=secs.map(s=>{const r=recs.find(x=>x.section===s); return {s,pr:r?getPresent(r):0,ap:approvedOn(s,sel),r};}).filter(x=>x.ap>0||x.pr>0);
+  const tot=rows.reduce((a,x)=>a+x.pr,0);
+  if(MODE==='daily' && rows.length){
+    const big=[...rows].sort((a,b)=>b.pr-a.pr)[0];
+    if(big.pr>0) f.push(abbr(big.s)+' is the busiest section on '+sel.slice(0,5)+' with '+n(big.pr)+' people present, '+(big.pr/Math.max(tot,1)*100).toFixed(0)+'% of everyone in.');
+    const gap=[...rows].filter(x=>x.ap>x.pr).sort((a,b)=>(b.ap-b.pr)-(a.ap-a.pr))[0];
+    if(gap) f.push(abbr(gap.s)+' has the biggest gap today: '+n(gap.ap-gap.pr)+' fewer present than approved ('+n(gap.pr)+' of '+n(gap.ap)+').');
+    const full=rows.filter(x=>x.ap>0&&x.pr>=x.ap).length;
+    f.push(full+' of '+rows.length+' sections have at least their approved strength today.');
+    const best=[...rows].filter(x=>x.ap>=10).sort((a,b)=>b.pr/b.ap-a.pr/a.ap)[0];
+    if(best) f.push('Best attendance among bigger sections: '+abbr(best.s)+' at '+(best.pr/best.ap*100).toFixed(0)+'% ('+n(best.pr)+' of '+n(best.ap)+').');
+    const pun=rows.reduce((a,x)=>a+(x.r?getPunctPre(x.r):0),0), ot=rows.reduce((a,x)=>a+(x.r?getOnTime(x.r):0),0), ea=rows.reduce((a,x)=>a+(x.r?getEarly(x.r):0),0);
+    if(pun>0){ f.push((ot/pun*100).toFixed(0)+'% of people arrived within 5 minutes of shift start, and '+n(ea)+' were in 10 minutes or more early.'); }
+    const night=recs.reduce((a,r)=>a+(r.night_present||0),0);
+    if(night>0) f.push(n(night)+' people were on the night shift for '+sel.slice(0,5)+'.');
+  }
+  // month best and worst working day
+  const dates=ALL_DATES.filter(d=>{const q=d.split('/');return !month||q[1]+'-'+q[2]===month;});
+  const dayTot=dates.map(d=>[d,ATT.filter(r=>r.date===d).reduce((a,r)=>a+getPresent(r),0)]).filter(x=>x[1]>0);
+  if(dayTot.length>1){ const hi=[...dayTot].sort((a,b)=>b[1]-a[1])[0]; f.push('Highest turnout in this month: '+hi[0].slice(0,5)+' with '+n(hi[1])+' people present.'); }
+  if(!f.length) f.push('Pick a date with attendance to see insights here.');
+  FACTS=f; FACT_I=-1; showFact(1); startFacts();
+}
+
 
 // Helper: get approved for a section for a given month key
 // When monthKey is null (All Months), average across all available snapshots
